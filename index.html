@@ -9,6 +9,56 @@
   </head>
   <body>
     <h1>Recipe Book</h1>
-    <a href="login.html">Login</a>
+    <div id="profile-dropdown">
+      <button
+        id="profile"
+        type="button"
+        aria-expanded="false"
+        aria-controls="profile-menu"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="#071735"
+          stroke="#071735"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+      </button>
+      <div id="profile-menu">
+        <a href="login.html">Login</a>
+        <a href="shelf.html">My Shelf</a>
+        <button id="logout" hidden>Log Out</button>
+      </div>
+    </div>
+
+    <!-- Code to find recipes through myMealDB below -->
+    <form id="searchbox">
+      <p>Search recipes by ingredient</p>
+      <input type="text" id="ingredient" placeholder="chicken" />
+      <button type="submit">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#071735"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 5 5" />
+        </svg>
+      </button>
+    </form>
+    <p id="search-results"></p>
   </body>
 </html>

@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
   </head>
-  <body></body>
+  <body>
+    <h1>Sign Up</h1>
+    <p>Register to start your cooking journey.</p>
+    <form id="registration-form">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Username123" required />
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="please enter your email"
+        required
+      />
+      <label for="password">Password</label>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="please enter your password"
+        required
+      />
+      <button type="submit">Sign Up</button>
+      <p id="registration-message"></p>
+    </form>
+    <p>already have an account? <a href="login.html">log in</a></p>
+  </body>
 </html>
