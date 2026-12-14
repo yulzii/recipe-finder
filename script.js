@@ -67,7 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const ingredient = document.getElementById("ingredient").value.trim();
       const recipes = await findRecipeByIngredient(ingredient);
       recipes.forEach((recipe) => {
-        searchResults.textContent += recipe.strMeal + ", ";
+        console.log(recipe);
+        listRecipe(searchResults, recipe.strMeal, recipe.strMealThumb);
+        // searchResults.textContent += recipe.strMeal + ", ";
       });
     });
   }
@@ -77,6 +79,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = await response.json();
     return data.meals;
   }
+
+  function listRecipe(location, name, image) {
+    const recipeBox = document.createElement("div");
+    const recipeName = document.createElement("h3");
+    const recipeImage = document.createElement("img");
+    recipeName.textContent = name;
+    recipeBox.appendChild(recipeName);
+    recipeImage.setAttribute("src", image);
+    recipeBox.className = "recipe-card";
+    recipeBox.appendChild(recipeImage);
+
+    location.appendChild(recipeBox);
+  }
+
   async function checkLogin() {
     const {
       data: { user },
