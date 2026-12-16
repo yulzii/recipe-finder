@@ -2,6 +2,7 @@ const supabaseUrl = "https://htjouwugxoixdrastntj.supabase.co";
 const supabaseKey = "sb_publishable_yILAIL0YTIuzQQ9QHYcG7A_6K7lP_QS";
 const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 const url = "https://www.themealdb.com/api/json/v1/1/filter.php?i=";
+const instructionsURL = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
 
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
@@ -74,13 +75,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const modal = document.getElementById("recipe-modal");
+
+  document.getElementById("close-book").addEventListener("click", () => {
+    modal.close();
+  });
+
+  searchResults.addEventListener("click", async (e) => {
+    const card = e.target.closest(".recipe-card");
+    console.log(card);
+    if (!card) return;
+    const name = card.dataset.name;
+    const recipe = await findRecipeByName(name);
+    console.log(recipe);
+    document.getElementById("recipe-title").textContent = name;
+    document.getElementById("recipe-img").src = recipe.strMealThumb;
+    document.getElementById("recipe-instructions").textContent =
+      recipe.strInstructions;
+    modal.showModal();
+  });
+
   async function findRecipeByIngredient(i) {
     const response = await fetch(`${url}${encodeURIComponent(i)}`);
     const data = await response.json();
     return data.meals;
   }
 
+  // if
+  // const instructionContainer = document.getElementById("instructionContainer");
+  // if(instructionContainer){
+  //   console.log("loading instructions...");
+  //   findInstructionsByName()
+  // }
+
+  async function findRecipeByName(n) {
+    const response = await fetch(`${instructionsURL}${encodeURIComponent(n)}`);
+    const data = await response.json();
+    return data.meals[0];
+  }
+
   function listRecipe(location, name, image) {
+    const recipeBox = document.createElement("div");
+    const recipeName = document.createElement("h3");
+    const recipeImage = document.createElement("img");
+    recipeName.textContent = name;
+    recipeBox.appendChild(recipeName);
+    recipeImage.setAttribute("src", image);
+    recipeBox.className = "recipe-card";
+    recipeBox.dataset.name = name;
+    recipeBox.appendChild(recipeImage);
+
+    location.appendChild(recipeBox);
+  }
+
+  function displayInstructionsBook(location, meal) {
     const recipeBox = document.createElement("div");
     const recipeName = document.createElement("h3");
     const recipeImage = document.createElement("img");
