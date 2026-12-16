@@ -6,10 +6,17 @@
     <title>Login</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
+    <style>
+      #login-form {
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
-    <h1>Log In</h1>
-    <p>Log in to access your recipe shelf.</p>
+    <div>
+      <img src="patternhero_umbraco.jpg" alt="blue green brand pattern">
+    <h1 style="text-align: center; margin-top: 100px;">What's Cookin' Good Lookin'</h1>
+    <p style="text-align: center">Log in to access your recipe shelf.</p>
     <form id="login-form">
       <label for="email">Email</label>
       <input
@@ -29,6 +36,7 @@
       <button type="submit">Log In</button>
       <p id="login-message"></p>
     </form>
-    <p>Don't have an account? <a href="register.html">sign up</a></p>
+    <p style="text-align: center">Don't have an account? <a href="register.html">sign up</a></p>
+    </div>
   </body>
 </html>
