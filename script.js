@@ -379,6 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     loginButton.hidden = !!session;
     logoutButton.hidden = !session;
+    console.log(logoutButton.hidden);
     logoutButton.addEventListener("click", () => {
       supabaseClient.auth.signOut();
       supabaseClient.auth.onAuthStateChange((e, session) => {
