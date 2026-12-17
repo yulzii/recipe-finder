@@ -14,7 +14,6 @@
         font-family:
           &quot;Franklin Gothic Medium&quot;, &quot;Arial Narrow&quot;, Arial,
           sans-serif;
-        text-align: center;
         margin-top: 80px;
       "
     >
@@ -42,7 +41,7 @@
           <path d="M4 21a8 8 0 0 1 16 0" />
         </svg>
       </button>
-      <div id="profile-menu" style="text-align: left">
+      <div id="profile-menu" style="text-indent: 65px;">
         <a
           href="login.html"
           hidden
@@ -73,8 +72,8 @@
 
     <!-- Code to find recipes through myMealDB below -->
     <form id="searchbox">
-      <p>Search recipes by ingredient</p>
-      <input type="text" id="ingredient" placeholder="chicken" />
+      <p style="text-indent: 12px;">Search recipes by ingredient</p>
+      <input type="text" id="ingredient" placeholder="chicken"/>
       <button type="submit">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -98,13 +97,13 @@
         <div class="left-page">
           <h2 id="recipe-title"></h2>
           <img id="recipe-img" />
-          <h3>Ingredients</h3>
+          <h3 style="font-family: 'Courier New', Courier, monospace; text-indent: 10px;">Ingredients</h3>
           <ul id="recipe-ingredients"></ul>
         </div>
 
         <div class="right-page">
           <button id="close-book">x</button>
-          <h3>Instructions</h3>
+          <h3 style="font-family: 'Courier New', Courier, monospace; text-indent: 10px;">Instructions</h3>
           <p id="recipe-instructions"></p>
         </div>
       </div>
