@@ -6,33 +6,53 @@
     <title>Login</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div>
-      <img id="pattern-hero" src="patternhero_umbraco.jpg" style="object-fit: contain;" alt="blue green brand pattern">
-    <h1 style="text-align: center; margin-top: 100px;">What's Cookin' Good Lookin'</h1>
-    <p style="text-align: center">Log in to access your recipe shelf.</p>
-    <form id="login-form">
-      <label for="email">Email</label>
-      <input
-        type="email"
-        id="email"
-        placeholder="please enter your email"
-        required
+      <img
+        id="pattern-hero"
+        src="patternhero_umbraco.jpg"
+        style="object-fit: contain"
+        alt="blue green brand pattern"
       />
-      <label for="password">Password</label>
+      <h1 style="text-align: center; margin-top: 100px">
+        What's Cookin' Good Lookin'
+      </h1>
+      <p style="text-align: center">Log in to access your recipe shelf.</p>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="please enter your email"
+          required
+        />
+        <label for="password">Password</label>
 
-      <input
-        type="password"
-        id="password"
-        placeholder="please enter your password"
-        required
-      />
-      <button type="submit">Log In</button>
-      <p id="login-message"></p>
-    </form>
-    <p style="text-align: center">Don't have an account? <a href="register.html" style="background-color: #003e7e; color: white; padding: 10px 15px; border-radius: 5px;">SIGN UP</a></p>
+        <input
+          type="password"
+          id="password"
+          placeholder="please enter your password"
+          required
+        />
+        <button
+          type="submit"
+          style="
+            background-color: #003e7e;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+          "
+        >
+          Log In
+        </button>
+        <p id="login-message"></p>
+      </form>
+      <p style="text-align: center">
+        Don't have an account?
+        <a href="register.html">SIGN UP</a>
+      </p>
     </div>
   </body>
 </html>

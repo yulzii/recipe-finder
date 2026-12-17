@@ -39,7 +39,10 @@ body {
 #registration-form {
   text-align: center;
 }
-
+#registration-form input {
+  text-align: center;
+  margin-bottom: 5px;
+}
 #login-form {
   text-align: center;
 }
