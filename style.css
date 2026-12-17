@@ -1,7 +1,9 @@
 body {
   margin: 0;
 }
-
+#pattern-hero {
+  width: 100%;
+}
 #registration-form {
   text-align: center;
 }
