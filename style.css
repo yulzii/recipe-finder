@@ -66,5 +66,16 @@ body {
 }
 #recipe-instructions {
   white-space: pre-line;
-  line-height: 1.5rem;
+  line-height: 1.8;
+  display: block;
+}
+#recipe-ingredients ul {
+  list-style-type: disc;
+}
+#recipe-ingredients li {
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+#recipe-modal {
+background-color: rgb(253, 217, 224);
 }
