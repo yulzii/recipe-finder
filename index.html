@@ -16,16 +16,6 @@
       style="object-fit: contain"
       alt="blue green brand pattern"
     />
-    <h1
-      style="
-        font-family:
-          &quot;Franklin Gothic Medium&quot;, &quot;Arial Narrow&quot;, Arial,
-          sans-serif;
-        margin-top: 80px;
-      "
-    >
-      Recipe Book
-    </h1>
     <div id="profile-dropdown">
       <button
         id="profile"
@@ -82,58 +72,70 @@
         <a id="logout" hidden>Log Out</a>
       </div>
     </div>
+    <div id="recipe-book-main-container">
+      <h1
+        style="
+          font-family:
+            &quot;Franklin Gothic Medium&quot;, &quot;Arial Narrow&quot;, Arial,
+            sans-serif;
+          margin-top: 80px;
+        "
+      >
+        Recipe Book
+      </h1>
 
-    <!-- Code to find recipes through myMealDB below -->
-    <form id="searchbox">
-      <p style="text-indent: 12px">Search recipes by ingredient</p>
-      <input type="text" id="ingredient" placeholder="chicken" />
-      <button type="submit">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#071735"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m16 16 5 5" />
-        </svg>
-      </button>
-    </form>
-    <div id="search-results"></div>
-    <dialog id="recipe-modal">
-      <button id="close-book">x</button>
-      <div class="recipe-book">
-        <div class="left-page">
-          <h2 id="recipe-title"></h2>
-          <img id="recipe-img" />
-          <h3
-            style="
-              font-family: &quot;Courier New&quot;, Courier, monospace;
-              text-indent: 10px;
-            "
+      <!-- Code to find recipes through myMealDB below -->
+      <form id="searchbox">
+        <p>Search recipes by ingredient</p>
+        <input type="text" id="ingredient" placeholder="chicken" />
+        <button type="submit">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#071735"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            Ingredients
-          </h3>
-          <ul id="recipe-ingredients"></ul>
-        </div>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m16 16 5 5" />
+          </svg>
+        </button>
+      </form>
+      <div id="search-results"></div>
+      <dialog id="recipe-modal">
+        <button id="close-book">x</button>
+        <div class="recipe-book">
+          <div class="left-page">
+            <h2 id="recipe-title"></h2>
+            <img id="recipe-img" />
+            <h3
+              style="
+                font-family: &quot;Courier New&quot;, Courier, monospace;
+                text-indent: 10px;
+              "
+            >
+              Ingredients
+            </h3>
+            <ul id="recipe-ingredients"></ul>
+          </div>
 
-        <div class="right-page">
-          <h3
-            style="
-              font-family: &quot;Courier New&quot;, Courier, monospace;
-              text-indent: 10px;
-            "
-          >
-            Instructions
-          </h3>
-          <p id="recipe-instructions"></p>
+          <div class="right-page">
+            <h3
+              style="
+                font-family: &quot;Courier New&quot;, Courier, monospace;
+                text-indent: 10px;
+              "
+            >
+              Instructions
+            </h3>
+            <p id="recipe-instructions"></p>
+          </div>
         </div>
-      </div>
-    </dialog>
+      </dialog>
+    </div>
   </body>
 </html>

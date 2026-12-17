@@ -1,6 +1,9 @@
 body {
   margin: 0;
 }
+#recipe-book-main-container {
+  text-align: center;
+}
 #title {
   position: absolute;
   text-decoration: none;
@@ -53,6 +56,10 @@ body {
 }
 #login-form {
   text-align: center;
+}
+#ingredient {
+  width: 50%;
+  height: 2.5vh;
 }
 
 #shelfContainer,
