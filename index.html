@@ -69,39 +69,17 @@
           </g>
         </svg>
       </button>
-      <div id="profile-menu" style="text-indent: 65px;" class="dropdown">
-        <a
-          href="login.html"
-          hidden
-          style="
-            background-color: #003e7e;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 5px;
-          "
-          id="login"
-          >Login</a
-        >
-        <a
-          href="shelf.html"
-          style="
-            background-color: #2e013a;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 5px;
-          "
-          id="shelf"
-          hidden="false"
-          >My Shelf</a
-        >
-        <button id="logout" hidden>Log Out</button>
+      <div id="profile-menu" class="dropdown">
+        <a href="login.html" hidden id="login">Login</a>
+        <a href="shelf.html" id="shelf" hidden="false">My Shelf</a>
+        <a id="logout" hidden>Log Out</a>
       </div>
     </div>
 
     <!-- Code to find recipes through myMealDB below -->
     <form id="searchbox">
-      <p style="text-indent: 12px;">Search recipes by ingredient</p>
-      <input type="text" id="ingredient" placeholder="chicken"/>
+      <p style="text-indent: 12px">Search recipes by ingredient</p>
+      <input type="text" id="ingredient" placeholder="chicken" />
       <button type="submit">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -126,12 +104,26 @@
         <div class="left-page">
           <h2 id="recipe-title"></h2>
           <img id="recipe-img" />
-          <h3 style="font-family: 'Courier New', Courier, monospace; text-indent: 10px;">Ingredients</h3>
+          <h3
+            style="
+              font-family: &quot;Courier New&quot;, Courier, monospace;
+              text-indent: 10px;
+            "
+          >
+            Ingredients
+          </h3>
           <ul id="recipe-ingredients"></ul>
         </div>
 
         <div class="right-page">
-          <h3 style="font-family: 'Courier New', Courier, monospace; text-indent: 10px;">Instructions</h3>
+          <h3
+            style="
+              font-family: &quot;Courier New&quot;, Courier, monospace;
+              text-indent: 10px;
+            "
+          >
+            Instructions
+          </h3>
           <p id="recipe-instructions"></p>
         </div>
       </div>
