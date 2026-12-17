@@ -166,6 +166,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const profileBtn = document.getElementById("profile");
+  const dropdown = document.getElementById("profile-menu");
+  profileBtn.addEventListener("click", () => {
+    dropdown.classList.toggle("show");
+  });
   function getIngredients(recipe) {
     const ingredients = [];
     for (let i = 1; i <= 20; i++) {

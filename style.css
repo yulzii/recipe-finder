@@ -4,6 +4,26 @@ body {
 #pattern-hero {
   width: 100%;
 }
+#profile-dropdown {
+  position: absolute;
+  right: 0;
+  display: inline-block;
+}
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  min-width: 150px;
+  border-radius: 8px;
+  z-index: 1;
+  padding: 8px;
+}
+.dropdown.show {
+  display: block;
+}
+.dropdown button:hover {
+  background-color: antiquewhite;
+}
 #registration-form {
   text-align: center;
 }
@@ -28,6 +48,17 @@ body {
   height: 10vw;
   object-fit: cover;
 }
+.recipe-book {
+  display: flex;
+}
+.right-page {
+  padding-left: 2rem;
+  width: 33vw;
+}
+#close-book {
+  position: absolute;
+  right: 15px;
+}
 
 /* size inside dialog */
 #recipe-img {
@@ -35,4 +66,5 @@ body {
 }
 #recipe-instructions {
   white-space: pre-line;
+  line-height: 1.5rem;
 }
