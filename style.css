@@ -1,6 +1,14 @@
 body {
   margin: 0;
 }
+#title {
+  position: absolute;
+  text-decoration: none;
+  color: white;
+  left: 10px;
+  top: 10px;
+  font-size: 30px;
+}
 #pattern-hero {
   width: 100%;
 }
