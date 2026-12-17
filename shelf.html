@@ -4,6 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Shelf</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body></body>
+  <body>
+    <h2>My Shelf</h2>
+    <button id="add">+</button>
+    <dialog id="new-recipe-modal">
+      <button type="button" id="cancel-recipe">x</button>
+      <form id="new-recipe-form">
+        <label>Recipe name</label>
+        <input type="text" id="recipe-name" required />
+        <label>Recipe Image</label>
+        <input type="file" id="recipe-image" accept="image/*" />
+        <!-- <label>Category</label>
+        <select>
+          <option>Breakfast</option>
+          <option>Lunch</option>
+          <option>Dinner</option>
+          <option>Dessert</option>
+        </select> -->
+        <label>Ingredients</label><br />
+        <div id="ingredient-list">
+          <input type="text" id="new-ingredient" required /><br />
+          <button type="button" id="add-ingredient">+ Add Ingredient</button>
+          <ul id="new-ingredients"></ul>
+        </div>
+        <label>Instructions</label><br />
+        <textarea id="instructions" required></textarea><br />
+        <button type="submit">Save recipe</button>
+        <p id="new-recipe-message-container"></p>
+      </form>
+    </dialog>
+    <div id="shelfContainer"></div>
+    <dialog id="recipe-modal">
+      <div class="recipe-book">
+        <div class="left-page">
+          <h2 id="recipe-title"></h2>
+          <img id="recipe-img" />
+          <h3>Ingredients</h3>
+          <ul id="recipe-ingredients"></ul>
+        </div>
+
+        <div class="right-page">
+          <button id="close-book">x</button>
+          <h3>Instructions</h3>
+          <p id="recipe-instructions"></p>
+        </div>
+      </div>
+    </dialog>
+  </body>
 </html>

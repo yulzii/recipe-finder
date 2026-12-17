@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+}
+
+#registration-form {
+  text-align: center;
+}
+
+#login-form {
+  text-align: center;
+}
+
+#shelfContainer,
+#search-results {
+  display: flex;
+  padding: 5px;
+  flex-wrap: wrap;
+}
+.recipe-card {
+  width: 11vw;
+}
+#shelfContainer img,
+#search-results img {
+  padding: 5px;
+  width: 10vw;
+  height: 10vw;
+  object-fit: cover;
+}
+
+/* size inside dialog */
+#recipe-img {
+  width: 20vw;
+}
+#recipe-instructions {
+  white-space: pre-line;
+}

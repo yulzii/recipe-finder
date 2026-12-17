@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const registrationForm = document.getElementById("registration-form");
 
+  checkLogin();
+  displayShelfRecipes();
+
   if (loginForm) {
     loginForm.addEventListener("submit", async (e) => {
       console.log("login form submitted");
@@ -67,51 +70,274 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const ingredient = document.getElementById("ingredient").value.trim();
       const recipes = await findRecipeByIngredient(ingredient);
+      searchResults.replaceChildren();
+
       recipes.forEach((recipe) => {
         console.log(recipe);
         listRecipe(searchResults, recipe.strMeal, recipe.strMealThumb);
-        // searchResults.textContent += recipe.strMeal + ", ";
       });
     });
   }
 
   const modal = document.getElementById("recipe-modal");
+  const closeBook = document.getElementById("close-book");
+  if (closeBook) {
+    closeBook.addEventListener("click", () => {
+      modal.close();
+    });
+  }
 
-  document.getElementById("close-book").addEventListener("click", () => {
-    modal.close();
-  });
+  const newRecipeModal = document.getElementById("new-recipe-modal");
+  const add = document.getElementById("add");
+  if (add) {
+    add.addEventListener("click", () => {
+      newRecipeModal.showModal();
+    });
+  }
 
-  searchResults.addEventListener("click", async (e) => {
-    const card = e.target.closest(".recipe-card");
-    console.log(card);
-    if (!card) return;
-    const name = card.dataset.name;
-    const recipe = await findRecipeByName(name);
-    console.log(recipe);
-    document.getElementById("recipe-title").textContent = name;
-    document.getElementById("recipe-img").src = recipe.strMealThumb;
-    document.getElementById("recipe-instructions").textContent =
-      recipe.strInstructions;
-    modal.showModal();
-  });
+  const cancel = document.getElementById("cancel-recipe");
+  if (cancel) {
+    cancel.addEventListener("click", () => {
+      console.log("hi");
+      newRecipeModal.close();
+    });
+  }
 
+  if (searchResults) {
+    searchResults.addEventListener("click", async (e) => {
+      const card = e.target.closest(".recipe-card");
+      console.log(card);
+      if (!card) return;
+      const name = card.dataset.name;
+      const recipe = await findRecipeByName(name);
+      console.log(recipe);
+      document.getElementById("recipe-title").textContent = name;
+      document.getElementById("recipe-img").src = recipe.strMealThumb;
+      document.getElementById("recipe-instructions").textContent =
+        recipe.strInstructions;
+      const ingredients = getIngredients(recipe);
+      const ingredientsContainer =
+        document.getElementById("recipe-ingredients");
+      ingredientsContainer.replaceChildren();
+      ingredients.forEach((ingredient) => {
+        const listIngredient = document.createElement("li");
+        listIngredient.textContent = ingredient;
+        ingredientsContainer.appendChild(listIngredient);
+      });
+      modal.showModal();
+    });
+  }
+
+  //populate ingredients list in array and create new elements for the ingredients to append as bullet points in the form
+  const ingredientList = document.getElementById("ingredient-list");
+  const addIngredientButton = document.getElementById("add-ingredient");
+  const newIngredients = document.getElementById("new-ingredients");
+  const newIngredientInput = document.getElementById("new-ingredient");
+  const ingredientArr = [];
+
+  if (ingredientList && addIngredientButton && newIngredients) {
+    addIngredientButton.addEventListener("click", () => {
+      const newIngredient = newIngredientInput.value.trim();
+      if (!newIngredient) return;
+      ingredientArr.push(newIngredient);
+
+      console.log(ingredientArr);
+      const newIngredientBullet = document.createElement("li");
+      newIngredientBullet.textContent = newIngredient;
+      newIngredients.appendChild(newIngredientBullet);
+    });
+  }
+
+  // Save recipe in database
+  const newRecipeForm = document.getElementById("new-recipe-form");
+  const newRecipeMessageContainer = document.getElementById(
+    "new-recipe-message-container",
+  );
+  if (newRecipeForm) {
+    newRecipeForm.addEventListener("submit", async (e) => {
+      console.log("new recipe form submitted");
+
+      e.preventDefault();
+
+      const name = document.getElementById("recipe-name").value;
+      const instructions = document.getElementById("instructions").value;
+      const image = document.getElementById("recipe-image").files[0];
+      addRecipe(name, ingredientArr, instructions, image);
+    });
+  }
+
+  function getIngredients(recipe) {
+    const ingredients = [];
+    for (let i = 1; i <= 20; i++) {
+      const ingredient = recipe[`strIngredient${i}`];
+      const measure = recipe[`strMeasure${i}`];
+      console.log(measure + " " + ingredient);
+      if (ingredient?.trim()) {
+        ingredients.push(`${measure || ""} ${ingredient}`.trim());
+      }
+    }
+    return ingredients;
+  }
+
+  async function getImageUrl(imagePath) {
+    if (!imagePath) return;
+    console.log(imagePath);
+
+    const { data, error } = await supabaseClient.storage
+      .from("recipe-images")
+      .createSignedUrl(imagePath, 3600);
+    if (error) {
+      console.error("Failed to retrieve image");
+      return;
+    }
+    return data.signedUrl;
+  }
+
+  async function displayShelfRecipes() {
+    const shelfContainer = document.getElementById("shelfContainer");
+    if (!shelfContainer) return;
+    const myRecipes = await getUserRecipes();
+    shelfContainer.replaceChildren();
+    for (const recipe of myRecipes) {
+      const image = await getImageUrl(recipe.image_url);
+      listRecipe(shelfContainer, recipe.name, image);
+    }
+
+    shelfContainer.addEventListener("click", async (e) => {
+      const card = e.target.closest(".recipe-card");
+      console.log(card);
+      if (!card) return;
+      const name = card.dataset.name;
+      const recipe = await findMyRecipeByName(name);
+      console.log(recipe);
+
+      console.log(name);
+      const recipeTitle = document.getElementById("recipe-title");
+      console.log(recipeTitle);
+      if (!recipeTitle) return;
+      recipeTitle.textContent = name;
+      const image = await getImageUrl(recipe.image_url);
+
+      document.getElementById("recipe-img").src = image;
+      document.getElementById("recipe-instructions").textContent =
+        recipe.instructions;
+
+      const { data, error } = await supabaseClient
+        .from("recipes")
+        .select("*")
+        .eq("name", name)
+        .single();
+
+      console.log(data);
+      const ingredientsContainer =
+        document.getElementById("recipe-ingredients");
+      ingredientsContainer.replaceChildren();
+      const ingredients = data.ingredients;
+      ingredients.forEach((ingredient) => {
+        const listIngredient = document.createElement("li");
+        listIngredient.textContent = ingredient;
+        ingredientsContainer.appendChild(listIngredient);
+      });
+      modal.showModal();
+    });
+  }
+
+  async function addRecipe(name, ingredientArr, instructions, image) {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabaseClient.auth.getUser();
+    if (authError || !user) {
+      console.error("User is not signed in");
+      return;
+    }
+    if (image) {
+      const imageURL = await uploadImage(image, user.id);
+      if (!imageURL) return;
+
+      const { data, error } = await supabaseClient.from("recipes").insert({
+        user_id: user.id,
+        name: name,
+        ingredients: ingredientArr,
+        instructions: instructions,
+        image_url: imageURL,
+      });
+      if (error) {
+        newRecipeMessageContainer.textContent = "Failed to add recipe";
+        return;
+      }
+    } else {
+      const { data, error } = await supabaseClient.from("recipes").insert({
+        user_id: user.id,
+        name: name,
+        ingredients: ingredientArr,
+        instructions: instructions,
+      });
+      if (error) {
+        newRecipeMessageContainer.textContent = "Failed to add recipe";
+        return;
+      }
+    }
+
+    newRecipeMessageContainer.textContent = "Recipe successfully added!";
+  }
+
+  async function getUserRecipes() {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabaseClient.auth.getUser();
+    if (authError || !user) {
+      console.error("User is not signed in");
+      return;
+    }
+    const { data, error } = await supabaseClient
+      .from("recipes")
+      .select("*")
+      .eq("user_id", user.id);
+    if (error) {
+      console.log("Failed to retrieve recipes");
+      return [];
+    }
+    return data;
+  }
+
+  async function uploadImage(image, userId) {
+    const filePath = `${userId}/${crypto.randomUUID()}-${image.name}`;
+    const { data, error } = await supabaseClient.storage
+      .from("recipe-images")
+      .upload(filePath, image);
+    if (error) {
+      newRecipeMessageContainer.textContent = "Failed to add recipe";
+
+      console.log("image upload failed: ", error.message);
+      return null;
+    }
+    return data.path;
+  }
   async function findRecipeByIngredient(i) {
     const response = await fetch(`${url}${encodeURIComponent(i)}`);
     const data = await response.json();
     return data.meals;
   }
 
-  // if
-  // const instructionContainer = document.getElementById("instructionContainer");
-  // if(instructionContainer){
-  //   console.log("loading instructions...");
-  //   findInstructionsByName()
-  // }
-
   async function findRecipeByName(n) {
     const response = await fetch(`${instructionsURL}${encodeURIComponent(n)}`);
     const data = await response.json();
     return data.meals[0];
+  }
+
+  async function findMyRecipeByName(n) {
+    const { data, error } = await supabaseClient
+      .from("recipes")
+      .select("*")
+      .eq("name", n)
+      .single();
+    if (error) {
+      console.log("Failed to retrieve recipe details", error.message);
+      return;
+    }
+    return data;
   }
 
   function listRecipe(location, name, image) {
@@ -143,8 +369,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function checkLogin() {
     const {
-      data: { user },
-    } = await supabaseClient.auth.getUser();
-    console.log(user);
+      data: { session },
+    } = await supabaseClient.auth.getSession();
+    const shelf = document.getElementById("shelf");
+    const logoutButton = document.getElementById("logout");
+    const loginButton = document.getElementById("login");
+
+    shelf.hidden = !session;
+
+    loginButton.hidden = !!session;
+    logoutButton.hidden = !session;
+    logoutButton.addEventListener("click", () => {
+      supabaseClient.auth.signOut();
+      supabaseClient.auth.onAuthStateChange((e, session) => {
+        shelf.hidden = !session;
+        logoutButton.hidden = !session;
+        loginButton.hidden = !!session;
+      });
+    });
   }
 });
